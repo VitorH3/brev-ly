@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: #131216;
+  --color-surface: #29292e;
+  --color-border: #323238;
+  --color-primary: #2f80ed;
+  --color-danger: #eb5757;
+  --color-text: #e1e1e6;
+  --color-muted: #c4c4cc;
+  --color-subtle: #8d8d99;
+}
+
+@layer base {
+  body {
+    @apply min-h-screen bg-background font-sans text-text antialiased;
+  }
+}
