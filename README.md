@@ -20,7 +20,7 @@ Design baseado no [Figma — Encurtador de Links (Community)](https://www.figma.
 
 ### 1. Variáveis de ambiente
 
-Copie os exemplos (não commite o `.env` real):
+Copie os exemplos:
 
 ```bash
 cp server/.env.example server/.env
@@ -31,7 +31,7 @@ No `server/.env`, ajuste se necessário:
 
 - `DATABASE_URL` — conexão local com o Postgres do Docker (porta **5433** no host)
 - `FRONTEND_URL` — URL do frontend (CORS), ex.: `http://localhost:5173`
-- `CLOUDFLARE_*` — credenciais do R2 para exportar CSV (deixe vazio se não for testar exportação)
+- `CLOUDFLARE_*` — credenciais do R2 para exportar CSV
 
 > **Porta 5433:** o container expõe `5433:5432` para evitar conflito com um Postgres instalado no Windows na porta 5432.
 
@@ -126,17 +126,6 @@ docker compose --env-file server/.env up -d
 ```
 
 Dentro do Compose, a API usa `DATABASE_URL` com host `db` (rede interna). No desenvolvimento local com `npm run dev`, use `localhost:5433` no `.env`.
-
-## Segurança no Git
-
-| Arquivo | Commitar? |
-|---------|-----------|
-| `server/.env.example` | Sim |
-| `web/.env.example` | Sim |
-| `server/.env` | **Não** (contém segredos reais) |
-| `web/.env` | Opcional evitar; use o `.example` |
-
-O `DATABASE_URL` no `.env.example` usa credenciais de **desenvolvimento local** — isso é esperado e não é problema.
 
 ## CDN (exportação CSV)
 
